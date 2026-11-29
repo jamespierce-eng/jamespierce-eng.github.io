@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>James Pierce</title>
+<meta name="description" content="James Pierce, mechanical engineering student at the University of Pennsylvania.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one left-aligned column like a drawing sheet; each project carries a title-block strip of real specs. */
+:root {
+  --paper: #f6f7f8;
+  --sheet: #ffffff;
+  --ink: #1b2129;
+  --graphite: #59636e;
+  --line: #d5dae0;
+  --blue: #1d4f91;
+  --blue-soft: #e6edf6;
+  --f-display: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --f-mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12161b; --sheet: #181d23; --ink: #e4e8ec; --graphite: #9aa4ae;
+    --line: #2c343d; --blue: #7fa9e0; --blue-soft: #1c2938; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #12161b; --sheet: #181d23; --ink: #e4e8ec; --graphite: #9aa4ae;
+  --line: #2c343d; --blue: #7fa9e0; --blue-soft: #1c2938; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.6 var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 56px 72px; display: grid; gap: 64px; }
+a { color: var(--blue); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
+
+/* Header */
+header { display: grid; gap: 20px; }
+.kicker { font: 500 0.78rem/1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--graphite); }
+h1 {
+  font-family: var(--f-display); font-weight: 750; font-stretch: 80%;
+  font-size: clamp(2.6rem, 8vw, 4.4rem); line-height: 0.95; letter-spacing: -0.01em; margin: 0;
+}
+.lede { font-size: 1.15rem; max-width: 60ch; margin: 0; text-wrap: pretty; }
+.contact { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; font-size: 0.95rem; }
+.contact span.addr { font-family: var(--f-mono); font-size: 0.9rem; user-select: all; }
+.btn {
+  font: 500 0.85rem/1 var(--f-body); color: var(--ink); background: var(--sheet);
+  border: 1px solid var(--line); border-radius: 3px; padding: 8px 12px; cursor: pointer; text-decoration: none;
+}
+.btn:hover { border-color: var(--blue); color: var(--blue); }
+.btn.primary { background: var(--blue); border-color: var(--blue); color: var(--sheet); }
+.btn.primary:hover { color: var(--sheet); filter: brightness(1.1); }
+
+/* Sections */
+section { display: grid; gap: 22px; }
+h2 {
+  font-family: var(--f-display); font-weight: 700; font-stretch: 85%; font-size: 1.05rem;
+  letter-spacing: 0.06em; text-transform: uppercase; margin: 0;
+  padding-bottom: 8px; border-bottom: 2px solid var(--ink);
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+}
+h2 small { font: 400 0.75rem var(--f-mono); letter-spacing: 0.04em; color: var(--graphite); text-transform: none; }
+h3 { font-family: var(--f-display); font-weight: 650; font-stretch: 90%; font-size: 1.3rem; line-height: 1.2; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+
+/* Experience rows */
+.rows { display: grid; gap: 28px; }
+.row { display: grid; grid-template-columns: 150px 1fr; gap: 6px 28px; }
+.when { font: 400 0.82rem/1.9 var(--f-mono); color: var(--graphite); font-variant-numeric: tabular-nums; }
+.row > div { min-width: 0; display: grid; gap: 6px; }
+.role { color: var(--graphite); font-style: italic; }
+ul { margin: 4px 0 0; padding-left: 1.1em; display: grid; gap: 4px; }
+li::marker { color: var(--graphite); }
+.tag { display: inline-block; font: 500 0.7rem/1 var(--f-mono); letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--blue); background: var(--blue-soft); padding: 4px 6px; border-radius: 2px; vertical-align: 3px; margin-left: 6px; }
+
+/* Project sheets */
+.sheets { display: grid; gap: 28px; }
+.sheet { background: var(--sheet); border: 1px solid var(--line); display: grid; }
+.sheet-body { padding: 24px; display: grid; gap: 12px; min-width: 0; }
+.titleblock {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  border-top: 1px solid var(--line);
+}
+.titleblock div { padding: 10px 14px; border-right: 1px solid var(--line); min-width: 0; }
+.titleblock div:last-child { border-right: 0; }
+.titleblock dt { font: 500 0.66rem/1.2 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--graphite); }
+.titleblock dd { margin: 3px 0 0; font: 400 0.85rem/1.35 var(--f-mono); overflow-wrap: anywhere; }
+.figure { overflow-x: auto; border: 1px solid var(--line); background: var(--paper); padding: 12px; }
+.figure svg { display: block; width: 100%; min-width: 520px; height: auto; }
+.figure svg text { font-family: var(--f-mono); font-size: 11px; fill: var(--graphite); }
+.figcap { font: 400 0.78rem/1.4 var(--f-mono); color: var(--graphite); }
+
+/* Skills / education */
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px 40px; }
+.grid2 > div { display: grid; gap: 4px; min-width: 0; }
+.label { font: 500 0.72rem/1.3 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--graphite); }
+
+footer { border-top: 1px solid var(--line); padding-top: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+  font: 400 0.78rem var(--f-mono); color: var(--graphite); }
+
+@media (max-width: 620px) {
+  .wrap { padding-block: 32px 48px; gap: 48px; }
+  .row { grid-template-columns: 1fr; }
+  .when { line-height: 1.4; }
+  .sheet-body { padding: 18px; }
+}
+@media (prefers-reduced-motion: no-preference) { .btn { transition: border-color .15s, color .15s; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Mechanical Engineering · University of Pennsylvania · Class of 2029</div>
+    <h1>James Pierce</h1>
+    <p class="lede">I design and build small machines: combat robots, mechanisms, and the occasional tool to do the math for me. I'm a sophomore in Penn's MEAM program, concentrating in dynamics, controls, and robotics, and I'm looking for a summer 2027 engineering internship.</p>
+    <div class="contact">
+      <span class="addr" id="email">jpierce1@engineering.upenn.edu</span>
+      <button class="btn" id="copy" type="button">Copy email</button>
+      <a class="btn primary" href="James_Pierce_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      <span style="color:var(--graphite)">Philadelphia, PA · U.S. work authorized</span>
+    </div>
+  </header>
+
+  <section aria-labelledby="exp">
+    <h2 id="exp">Experience</h2>
+    <div class="rows">
+      <div class="row">
+        <div class="when">Oct 2026 – now</div>
+        <div>
+          <h3>Applied Lovelabs</h3>
+          <div class="role">Engineering Intern</div>
+          <ul>
+            <li>Developing a proprietary product prototype at an early-stage hardware company.</li>
+            <li>Work across design iterations, fabrication, assembly, and testing, and turn test results into revisions.</li>
+          </ul>
+          <p class="figcap">Product details are confidential under NDA.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">Oct 2025 – now</div>
+        <div>
+          <h3>Quakerbots Combat Robotics</h3>
+          <div class="role">Team member, Penn</div>
+          <ul>
+            <li>Co-designed and built 3 lb and 13 lb combat robots, taking both from CAD through competition.</li>
+            <li>Model and revise parts in Onshape; handle wiring, soldering, assembly, testing, and between-match repairs.</li>
+            <li>Drive in testing and competition, and use what breaks to decide what to fix next.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">Oct 2025 – now</div>
+        <div>
+          <h3>Social Deduction Club, Penn</h3>
+          <div class="role">Treasurer and Event Organizer</div>
+          <ul>
+            <li>Manage a $1,200 budget and allocate funds across club events.</li>
+            <li>Run monthly events for up to 30 people and lead weekly Mafia sessions.</li>
+            <li>Co-built a one-hour escape room over four months of weekly development.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">Nov 2024 – May 2025</div>
+        <div>
+          <h3>McDonald's, Prescott, AZ</h3>
+          <div class="role">Crew Member</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="proj">
+    <h2 id="proj">Projects <small>4 sheets</small></h2>
+    <div class="sheets">
+
+      <article class="sheet">
+        <div class="sheet-body">
+          <h3>Automatic blackjack machine: chip dispenser</h3>
+          <p>The first subsystem of a machine that deals and pays out blackjack on its own. The chip bank holds a stack of poker chips, and a release rod pushes one chip out at a time so the machine can pay a bet without a dealer. I'm modeling the parts in SolidWorks.</p>
+        </div>
+        <dl class="titleblock">
+          <div><dt>Parts</dt><dd>Poker_Chip_Bank, Bank_Release_Rod, Release_Rod_Cap, Poker_Chipz</dd></div>
+          <div><dt>Tools</dt><dd>SolidWorks, 3D printing</dd></div>
+          <div><dt>Status</dt><dd>In design</dd></div>
+        </dl>
+      </article>
+
+      <article class="sheet">
+        <div class="sheet-body">
+          <h3>Suspension bridge cable calculator</h3>
+          <p>A Python tool for designing the cables of a model suspension bridge built from twine. Given a cut length and strand count, it solves for the cable's horizontal tension so that the stretched segment lengths match the twine, then reports each segment's tension and angle, where to mark the hangers, and whether the deck keeps its clearance. It also computes the axial load on each tower for a buckling check, and searches strand counts for the cheapest design that still meets the safety factor.</p>
+          <div class="figure">
+            <svg viewBox="0 0 640 215" role="img" aria-labelledby="bridge-t">
+              <title id="bridge-t">Wide-span layout: 72 inch span, 5 hangers at 12 inch spacing, cables anchored 12 inches behind each tower</title>
+              <g fill="none" stroke="var(--ink)" stroke-width="2">
+                <line x1="10" y1="160" x2="630" y2="160"/>
+                <line x1="90" y1="160" x2="90" y2="36"/>
+                <line x1="550" y1="160" x2="550" y2="36"/>
+              </g>
+              <g fill="none" stroke="var(--blue)" stroke-width="2">
+                <path d="M90 40 Q320 180 550 40"/>
+                <line x1="90" y1="40" x2="17" y2="160"/>
+                <line x1="550" y1="40" x2="623" y2="160"/>
+              </g>
+              <g stroke="var(--blue)" stroke-width="1.2">
+                <line x1="166.7" y1="78.9" x2="166.7" y2="160"/>
+                <line x1="243.3" y1="102.2" x2="243.3" y2="160"/>
+                <line x1="320" y1="110" x2="320" y2="160"/>
+                <line x1="396.7" y1="102.2" x2="396.7" y2="160"/>
+                <line x1="473.3" y1="78.9" x2="473.3" y2="160"/>
+              </g>
+              <g fill="var(--blue)">
+                <circle cx="17" cy="160" r="3.5"/><circle cx="623" cy="160" r="3.5"/>
+              </g>
+              <g stroke="var(--graphite)" stroke-width="1" fill="none">
+                <line x1="90" y1="168" x2="90" y2="200"/><line x1="550" y1="168" x2="550" y2="200"/>
+                <line x1="90" y1="190" x2="550" y2="190"/>
+                <path d="M90 190 l8 -3 v6 z M550 190 l-8 -3 v6 z" fill="var(--graphite)"/>
+              </g>
+              <rect x="276" y="182" width="88" height="16" fill="var(--paper)"/>
+              <text x="320" y="194" text-anchor="middle">72 in span</text>
+              <text x="320" y="26" text-anchor="middle">5 hangers @ 12 in · 0.5 kg each</text>
+              <text x="24" y="150">anchor</text>
+              <text x="586" y="150">anchor</text>
+            </svg>
+          </div>
+          <p class="figcap">Wide-span case. The tool also handles a 48 in span with 7 hangers, and warns when the factor of safety drops below 2.0.</p>
+        </div>
+        <dl class="titleblock">
+          <div><dt>Language</dt><dd>Python</dd></div>
+          <div><dt>Model</dt><dd>Elastic cable, bisection solve for H</dd></div>
+          <div><dt>Default SF</dt><dd>2.0</dd></div>
+        </dl>
+      </article>
+
+      <article class="sheet">
+        <div class="sheet-body">
+          <h3>Ballista mechanism and fidget spinners</h3>
+          <p>A small ballista-style launcher and a set of custom fidget spinners, designed in CAD and made from laser-cut and 3D-printed parts.</p>
+        </div>
+        <dl class="titleblock">
+          <div><dt>Process</dt><dd>Laser cutting, FDM printing</dd></div>
+          <div><dt>Status</dt><dd>Complete</dd></div>
+        </dl>
+      </article>
+
+      <article class="sheet">
+        <div class="sheet-body">
+          <h3>Arduino temperature monitor and Discord game bot</h3>
+          <p>An Arduino circuit that reads ambient temperature and lights more LEDs as it rises. Separately, a Python Discord bot that runs online games of Diplomacy: it sets up a private text and voice channel between every pair of players, lets players call group meetings, and posts the map.</p>
+        </div>
+        <dl class="titleblock">
+          <div><dt>Hardware</dt><dd>Arduino, temperature sensor, LEDs</dd></div>
+          <div><dt>Software</dt><dd>C++ (Arduino), Python, discord.py</dd></div>
+          <div><dt>Status</dt><dd>Complete</dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="edu">
+    <h2 id="edu">Education and skills</h2>
+    <div class="grid2">
+      <div>
+        <span class="label">Degree</span>
+        <p><strong>B.S.E. Mechanical Engineering &amp; Applied Mechanics</strong><br>University of Pennsylvania, expected May 2029<br>Concentration in Dynamics, Controls &amp; Robotics · GPA 3.34</p>
+      </div>
+      <div>
+        <span class="label">Honors</span>
+        <p>QuestBridge National College Match Scholar</p>
+      </div>
+      <div>
+        <span class="label">Coursework</span>
+        <p>Mechanical Design, Statics &amp; Strength of Materials, Thermal-Fluids Engineering, Analytical Methods for Engineering, Engineering Electromagnetics, Mechanical Engineering Laboratory</p>
+      </div>
+      <div>
+        <span class="label">CAD and fabrication</span>
+        <p>SolidWorks, Onshape, 3D printing, laser cutting, soldering, wiring, mechanical assembly</p>
+      </div>
+      <div>
+        <span class="label">Programming and hardware</span>
+        <p>Python, JavaScript, HTML, CSS, Arduino, electronic prototyping</p>
+      </div>
+      <div>
+        <span class="label">Also</span>
+        <p>French (conversational). Board games, social deduction games, and spikeball.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>James Pierce · Philadelphia, PA</span>
+    <span>Updated November 2026</span>
+  </footer>
+</div>
+
+<script>
+  document.getElementById('copy').addEventListener('click', function () {
+    var btn = this, text = document.getElementById('email').textContent;
+    function selectIt() {
+      var r = document.createRange(); r.selectNodeContents(document.getElementById('email'));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Selected, press Ctrl+C';
+    }
+    try {
+      navigator.clipboard.writeText(text).then(function () { btn.textContent = 'Copied'; }, selectIt);
+    } catch (e) { selectIt(); }
+    setTimeout(function () { btn.textContent = 'Copy email'; }, 2500);
+  });
+</script>
+</body>
+</html>
