@@ -55,7 +55,8 @@ h1 {
 }
 .lede { font-size: 1.15rem; max-width: 60ch; margin: 0; text-wrap: pretty; }
 .contact { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; font-size: 0.95rem; }
-.contact span.addr { font-family: var(--f-mono); font-size: 0.9rem; user-select: all; }
+.wrap > *, section > *, header > * { min-width: 0; }
+.contact span.addr { font-family: var(--f-mono); font-size: 0.9rem; user-select: all; overflow-wrap: anywhere; }
 .btn {
   font: 500 0.85rem/1 var(--f-body); color: var(--ink); background: var(--sheet);
   border: 1px solid var(--line); border-radius: 3px; padding: 8px 12px; cursor: pointer; text-decoration: none;
